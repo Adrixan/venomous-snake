@@ -20,7 +20,7 @@
     "lint": {
       "executor": "nx:run-commands",
       "options": {
-        "command": "oxlint packages/python-runtime"
+        "command": "oxlint --type-aware packages/python-runtime"
       }
     },
     "type-check": {

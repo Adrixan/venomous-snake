@@ -122,11 +122,12 @@ export class WorkerPyodideInterpreter extends BaseInterpreter {
     });
   }
 
-  async terminate(): Promise<void> {
+  terminate(): Promise<void> {
     this.cancelPendingInput();
     this.disposeWorker();
     this.initPromise = null;
     this.setStatus('uninitialized');
+    return Promise.resolve();
   }
 
   private handleResult(message: WorkerResponse): void {

@@ -54,10 +54,14 @@ function asText(value: unknown, key: string): string | undefined {
   return typeof value === 'string' && value !== key ? value : undefined;
 }
 
+function isPool(value: unknown): value is readonly string[] {
+  return (
+    Array.isArray(value) && value.length > 0 && value.every((line) => typeof line === 'string')
+  );
+}
+
 function asPool(value: unknown): readonly string[] | undefined {
-  const isPool =
-    Array.isArray(value) && value.length > 0 && value.every((line) => typeof line === 'string');
-  return isPool ? (value as string[]) : undefined;
+  return isPool(value) ? value : undefined;
 }
 
 function pickRandom<T>(arr: readonly T[]): T {

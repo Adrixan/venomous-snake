@@ -117,7 +117,7 @@ venomous-snake/
 - **Monorepo:** [Nx](https://nx.dev/) + pnpm workspaces
 - **i18n:** i18next + react-i18next
 - **Testing:** Vitest
-- **Linting:** Oxlint + Prettier
+- **Linting:** Oxlint (type-aware, through oxlint-tsgolint) + Prettier
 
 ## License
 

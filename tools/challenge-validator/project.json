@@ -20,7 +20,7 @@
     "lint": {
       "executor": "nx:run-commands",
       "options": {
-        "command": "oxlint tools/challenge-validator"
+        "command": "oxlint --type-aware tools/challenge-validator"
       }
     },
     "type-check": {

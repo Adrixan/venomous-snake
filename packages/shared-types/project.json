@@ -20,7 +20,7 @@
     "lint": {
       "executor": "nx:run-commands",
       "options": {
-        "command": "oxlint packages/shared-types"
+        "command": "oxlint --type-aware packages/shared-types"
       }
     },
     "type-check": {
