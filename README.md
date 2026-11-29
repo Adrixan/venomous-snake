@@ -111,13 +111,13 @@ venomous-snake/
 
 ### Tech Stack
 
-- **Runtime:** React 19, TypeScript 5, Vite 6
+- **Runtime:** React 19, TypeScript 7, Vite 8
 - **Python execution:** [Pyodide](https://pyodide.org/) (CPython compiled to WASM)
 - **Code editor:** [CodeMirror 6](https://codemirror.net/)
 - **Monorepo:** [Nx](https://nx.dev/) + pnpm workspaces
 - **i18n:** i18next + react-i18next
 - **Testing:** Vitest
-- **Linting:** ESLint + Prettier
+- **Linting:** Oxlint + Prettier
 
 ## License
 

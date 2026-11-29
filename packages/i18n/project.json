@@ -5,12 +5,10 @@
   "projectType": "library",
   "targets": {
     "build": {
-      "executor": "@nx/js:tsc",
-      "outputs": ["{options.outputPath}"],
+      "executor": "nx:run-commands",
+      "outputs": ["{workspaceRoot}/dist/packages/i18n"],
       "options": {
-        "outputPath": "dist/packages/i18n",
-        "tsConfig": "packages/i18n/tsconfig.json",
-        "main": "packages/i18n/src/index.ts"
+        "command": "tsc -p packages/i18n/tsconfig.json"
       }
     },
     "test": {
@@ -20,7 +18,10 @@
       }
     },
     "lint": {
-      "executor": "@nx/eslint:lint"
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "oxlint packages/i18n"
+      }
     },
     "type-check": {
       "executor": "nx:run-commands",

@@ -5,12 +5,10 @@
   "projectType": "library",
   "targets": {
     "build": {
-      "executor": "@nx/js:tsc",
-      "outputs": ["{options.outputPath}"],
+      "executor": "nx:run-commands",
+      "outputs": ["{workspaceRoot}/dist/packages/python-runtime"],
       "options": {
-        "outputPath": "dist/packages/python-runtime",
-        "tsConfig": "packages/python-runtime/tsconfig.lib.json",
-        "main": "packages/python-runtime/src/index.ts"
+        "command": "tsc -p packages/python-runtime/tsconfig.lib.json"
       }
     },
     "test": {
@@ -20,7 +18,10 @@
       }
     },
     "lint": {
-      "executor": "@nx/eslint:lint"
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "oxlint packages/python-runtime"
+      }
     },
     "type-check": {
       "executor": "nx:run-commands",

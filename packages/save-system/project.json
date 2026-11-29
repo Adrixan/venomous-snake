@@ -5,12 +5,10 @@
   "projectType": "library",
   "targets": {
     "build": {
-      "executor": "@nx/js:tsc",
-      "outputs": ["{options.outputPath}"],
+      "executor": "nx:run-commands",
+      "outputs": ["{workspaceRoot}/dist/packages/save-system"],
       "options": {
-        "outputPath": "dist/packages/save-system",
-        "tsConfig": "packages/save-system/tsconfig.json",
-        "main": "packages/save-system/src/index.ts"
+        "command": "tsc -p packages/save-system/tsconfig.json"
       }
     },
     "test": {
@@ -20,7 +18,10 @@
       }
     },
     "lint": {
-      "executor": "@nx/eslint:lint"
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "oxlint packages/save-system"
+      }
     },
     "type-check": {
       "executor": "nx:run-commands",

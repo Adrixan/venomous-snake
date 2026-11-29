@@ -5,12 +5,10 @@
   "projectType": "library",
   "targets": {
     "build": {
-      "executor": "@nx/js:tsc",
-      "outputs": ["{options.outputPath}"],
+      "executor": "nx:run-commands",
+      "outputs": ["{workspaceRoot}/dist/packages/narrative"],
       "options": {
-        "outputPath": "dist/packages/narrative",
-        "tsConfig": "packages/narrative/tsconfig.json",
-        "main": "packages/narrative/src/index.ts"
+        "command": "tsc -p packages/narrative/tsconfig.json"
       }
     },
     "test": {
@@ -20,7 +18,10 @@
       }
     },
     "lint": {
-      "executor": "@nx/eslint:lint"
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "oxlint packages/narrative"
+      }
     },
     "type-check": {
       "executor": "nx:run-commands",

@@ -5,12 +5,10 @@
   "projectType": "library",
   "targets": {
     "build": {
-      "executor": "@nx/js:tsc",
-      "outputs": ["{options.outputPath}"],
+      "executor": "nx:run-commands",
+      "outputs": ["{workspaceRoot}/dist/packages/shared-types"],
       "options": {
-        "outputPath": "dist/packages/shared-types",
-        "tsConfig": "packages/shared-types/tsconfig.json",
-        "main": "packages/shared-types/src/index.ts"
+        "command": "tsc -p packages/shared-types/tsconfig.json"
       }
     },
     "test": {
@@ -20,7 +18,10 @@
       }
     },
     "lint": {
-      "executor": "@nx/eslint:lint"
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "oxlint packages/shared-types"
+      }
     },
     "type-check": {
       "executor": "nx:run-commands",
