@@ -5,12 +5,10 @@
   "projectType": "library",
   "targets": {
     "build": {
-      "executor": "@nx/js:tsc",
-      "outputs": ["{options.outputPath}"],
+      "executor": "nx:run-commands",
+      "outputs": ["{workspaceRoot}/dist/packages/challenge-engine"],
       "options": {
-        "outputPath": "dist/packages/challenge-engine",
-        "tsConfig": "packages/challenge-engine/tsconfig.json",
-        "main": "packages/challenge-engine/src/index.ts"
+        "command": "tsc -p packages/challenge-engine/tsconfig.json"
       }
     },
     "test": {
@@ -20,7 +18,10 @@
       }
     },
     "lint": {
-      "executor": "@nx/eslint:lint"
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "oxlint packages/challenge-engine"
+      }
     },
     "type-check": {
       "executor": "nx:run-commands",

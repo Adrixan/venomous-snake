@@ -6,9 +6,7 @@
     "production": [
       "default",
       "!{projectRoot}/**/?(*.)+(spec|test).[jt]s?(x)",
-      "!{projectRoot}/tsconfig.spec.json",
-      "!{projectRoot}/.eslintrc.json",
-      "!{projectRoot}/eslint.config.*"
+      "!{projectRoot}/tsconfig.spec.json"
     ]
   },
   "targetDefaults": {
@@ -22,7 +20,7 @@
       "cache": true
     },
     "lint": {
-      "inputs": ["default", "{workspaceRoot}/.eslintrc.json", "{workspaceRoot}/eslint.config.*"],
+      "inputs": ["default", "{workspaceRoot}/.oxlintrc.json"],
       "cache": true
     },
     "type-check": {

@@ -5,12 +5,10 @@
   "projectType": "library",
   "targets": {
     "build": {
-      "executor": "@nx/js:tsc",
-      "outputs": ["{options.outputPath}"],
+      "executor": "nx:run-commands",
+      "outputs": ["{workspaceRoot}/dist/packages/audio"],
       "options": {
-        "outputPath": "dist/packages/audio",
-        "tsConfig": "packages/audio/tsconfig.json",
-        "main": "packages/audio/src/index.ts"
+        "command": "tsc -p packages/audio/tsconfig.json"
       }
     },
     "test": {
@@ -20,7 +18,10 @@
       }
     },
     "lint": {
-      "executor": "@nx/eslint:lint"
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "oxlint packages/audio"
+      }
     },
     "type-check": {
       "executor": "nx:run-commands",

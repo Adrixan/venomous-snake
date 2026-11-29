@@ -5,12 +5,10 @@
   "projectType": "library",
   "targets": {
     "build": {
-      "executor": "@nx/js:tsc",
-      "outputs": ["{options.outputPath}"],
+      "executor": "nx:run-commands",
+      "outputs": ["{workspaceRoot}/dist/tools/challenge-validator"],
       "options": {
-        "outputPath": "dist/tools/challenge-validator",
-        "tsConfig": "tools/challenge-validator/tsconfig.lib.json",
-        "main": "tools/challenge-validator/src/index.ts"
+        "command": "tsc -p tools/challenge-validator/tsconfig.lib.json"
       }
     },
     "test": {
@@ -20,7 +18,10 @@
       }
     },
     "lint": {
-      "executor": "@nx/eslint:lint"
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "oxlint tools/challenge-validator"
+      }
     },
     "type-check": {
       "executor": "nx:run-commands",

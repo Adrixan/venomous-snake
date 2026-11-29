@@ -1,5 +1,15 @@
 # Session handoff
 
+## 2026-11-29 TypeScript 7 and Oxlint (branch `chore/ts7-oxlint`, not merged, not pushed: needs Peter's approval)
+- TypeScript ^6.0.3 -> ^7.0.2 in all 13 manifests. typescript@7 ships only the native `tsc` and `unstable/*` APIs, no classic `ts.*` JS API. Nx 23.3 (and Nx 24.1, latest) still declares `typescript ^5.8 || ^6`; Nx core works on 7 (project graph identical, 33 edges), but `@nx/js:tsc` and the type check inside `@nx/vite:build` call `ts.sys.readFile` and crash.
+- Library `build` targets: `@nx/js:tsc` -> `nx:run-commands` `tsc -p <tsconfig>`, outputs `{workspaceRoot}/dist/...`. Nothing consumes `dist/packages` or `dist/tools` (the game resolves packages to `src` via `vite.aliases.ts`), so these builds are emit checks. `python-runtime` and `challenge-validator` `tsconfig.lib.json` now use `rootDir: "../.."` like the other libraries: plain `tsc` compiles dependency sources, which `@nx/js:tsc` had remapped to their `dist` typings.
+- `game:build`: `skipTypeCheck: true`, `dependsOn: ["^build", "type-check"]`, so `nx build game` still type-checks (with TS 7 `tsc`).
+- ESLint (typescript-eslint caps TypeScript below 6.1) replaced by Oxlint 1.95 with the same rule set (`.oxlintrc.json`): same 28 warnings as ESLint on `main` (26 `no-non-null-assertion`, 2 `exhaustive-deps`), 0 errors. Lost: `@nx/enforce-module-boundaries` (no Oxlint equivalent; with the `*`/`*` constraint it only guarded relative cross-project imports, deep imports and project cycles); `import/no-cycle` covers file-level cycles. Type-aware rules were not enabled: the type-checked set would report 54 new errors (mostly `no-unsafe-*`), a separate decision. `oxlint-tsgolint` not added for that reason.
+- `@nx/eslint` stays in the tree as a dependency of `@nx/react`, `@nx/vite` and `@nx/web` (it brings eslint 10, a private typescript 6.0.3 and minimatch), so the `minimatch` override stays.
+- Editor: VS Code recommends the Oxc extension; `typescript.tsdk` removed (TS 7 has no `lib/tsserver.js`).
+- Gates on the branch: pnpm audit (moderate) clean, lint/type-check/test/build 12/12 projects, `nx build game`, dev server HTTP 200. `pnpm format` fails on 4 files that fail on `main` too (`apps/game/index.html`, `MusicTracks.ts`, `pyodide.worker.ts`, `pnpm-workspace.yaml`).
+- After merge: the Android wrapper (`venomous-snake-android`, submodule `web/`) needs its pin moved in its own session.
+
 ## 2026-10-24 release audit remediation
 - Updated transitive body-parser to 1.20.9 and on-finished to 2.4.2 via compatible lockfile refresh. Audit, lint, type-check, tests and build passed. Main `45e3964` merged/pushed; GitHub CI passed. Used site `.scratch/remediation/venomous-snake` worktree to preserve pre-existing `.serena/project.yml` and `nx.json` edits.
 
