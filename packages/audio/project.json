@@ -20,7 +20,7 @@
     "lint": {
       "executor": "nx:run-commands",
       "options": {
-        "command": "oxlint packages/audio"
+        "command": "oxlint --type-aware packages/audio"
       }
     },
     "type-check": {

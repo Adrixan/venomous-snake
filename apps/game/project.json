@@ -28,7 +28,7 @@
     "lint": {
       "executor": "nx:run-commands",
       "options": {
-        "command": "oxlint apps/game"
+        "command": "oxlint --type-aware apps/game"
       }
     },
     "type-check": {

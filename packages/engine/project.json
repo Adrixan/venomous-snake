@@ -20,7 +20,7 @@
     "lint": {
       "executor": "nx:run-commands",
       "options": {
-        "command": "oxlint packages/engine"
+        "command": "oxlint --type-aware packages/engine"
       }
     },
     "type-check": {

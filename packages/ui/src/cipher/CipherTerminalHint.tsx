@@ -125,10 +125,10 @@ export function CipherTerminalHint({
             transition: 'color 0.15s',
           }}
           onMouseEnter={(e) => {
-            (e.currentTarget as HTMLButtonElement).style.color = '#ffb454';
+            e.currentTarget.style.color = '#ffb454';
           }}
           onMouseLeave={(e) => {
-            (e.currentTarget as HTMLButtonElement).style.color = '#ffb45488';
+            e.currentTarget.style.color = '#ffb45488';
           }}
         >
           ×

@@ -99,7 +99,7 @@ export const useGameStore = create<GameStoreState>((set) => ({
   dialogContent: null,
 
   // Alert / stealth level
-  alertLevel: 0 as 0 | 1 | 2 | 3,
+  alertLevel: 0,
 
   // Game completion
   gameCompleted: false,

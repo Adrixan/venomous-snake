@@ -20,7 +20,7 @@
     "lint": {
       "executor": "nx:run-commands",
       "options": {
-        "command": "oxlint packages/i18n"
+        "command": "oxlint --type-aware packages/i18n"
       }
     },
     "type-check": {

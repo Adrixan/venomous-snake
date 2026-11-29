@@ -20,7 +20,7 @@
       "cache": true
     },
     "lint": {
-      "inputs": ["default", "{workspaceRoot}/.oxlintrc.json"],
+      "inputs": ["default", "^default", "{workspaceRoot}/.oxlintrc.json"],
       "cache": true
     },
     "type-check": {

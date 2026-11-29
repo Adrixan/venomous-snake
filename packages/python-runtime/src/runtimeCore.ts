@@ -79,6 +79,11 @@ export interface PythonRuntime {
 }
 
 /** Installs the harness into the given Pyodide instance and returns a runner. */
+/** The harness returns stdout and stderr as Python `str`; anything else is no text. */
+function asText(value: unknown): string {
+  return typeof value === 'string' ? value : '';
+}
+
 export function createRuntime(pyodide: PyodideLike): PythonRuntime {
   pyodide.runPython(HARNESS);
   const runner = pyodide.globals.get('_vs_run') as (
@@ -98,8 +103,8 @@ export function createRuntime(pyodide: PyodideLike): PythonRuntime {
       }
       const need = list[2];
       return {
-        stdout: String(list[0] ?? ''),
-        stderr: String(list[1] ?? ''),
+        stdout: asText(list[0]),
+        stderr: asText(list[1]),
         ...(typeof need === 'string' ? { needsInput: need } : {}),
       };
     },

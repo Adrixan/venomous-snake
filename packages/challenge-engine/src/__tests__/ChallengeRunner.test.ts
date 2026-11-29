@@ -214,13 +214,13 @@ describe('ChallengeRunner', () => {
 
   it('splits multi-line test input into separate input() answers', async () => {
     const executed: Array<{ code: string; inputs: string[] | undefined }> = [];
-    const interpreter = makeInterpreter({ success: true, output: [], executionTimeMs: 1 });
-    (interpreter.execute as ReturnType<typeof vi.fn>).mockImplementation(
-      (code: string, options?: { inputs?: string[] }) => {
+    const interpreter: PythonInterpreter = {
+      ...makeInterpreter({ success: true, output: [], executionTimeMs: 1 }),
+      execute: vi.fn((code: string, options?: { inputs?: string[] }) => {
         executed.push({ code, inputs: options?.inputs });
         return Promise.resolve({ success: true, output: [], executionTimeMs: 1 });
-      },
-    );
+      }),
+    };
     const runner = new ChallengeRunner(interpreter);
     const challenge = makeChallenge({
       testCases: [
@@ -233,15 +233,17 @@ describe('ChallengeRunner', () => {
 
   it('appends the test call after the student code', async () => {
     let program = '';
-    const interpreter = makeInterpreter({ success: true, output: [], executionTimeMs: 1 });
-    (interpreter.execute as ReturnType<typeof vi.fn>).mockImplementation((code: string) => {
-      program = code;
-      return Promise.resolve({
-        success: true,
-        output: [{ type: 'stdout', text: '5\n' }],
-        executionTimeMs: 1,
-      });
-    });
+    const interpreter: PythonInterpreter = {
+      ...makeInterpreter({ success: true, output: [], executionTimeMs: 1 }),
+      execute: vi.fn((code: string): Promise<ExecutionResult> => {
+        program = code;
+        return Promise.resolve({
+          success: true,
+          output: [{ type: 'stdout', text: '5\n' }],
+          executionTimeMs: 1,
+        });
+      }),
+    };
     const runner = new ChallengeRunner(interpreter);
     const challenge = makeChallenge({
       testCases: [

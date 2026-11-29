@@ -69,7 +69,7 @@ describe('DialogEngine', () => {
     expect(handler).toHaveBeenCalledWith(
       expect.objectContaining({
         type: 'node_display',
-        node: expect.objectContaining({ id: 'n1' }),
+        node: expect.objectContaining({ id: 'n1' }) as unknown,
       }),
     );
   });

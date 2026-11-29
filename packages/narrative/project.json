@@ -20,7 +20,7 @@
     "lint": {
       "executor": "nx:run-commands",
       "options": {
-        "command": "oxlint packages/narrative"
+        "command": "oxlint --type-aware packages/narrative"
       }
     },
     "type-check": {

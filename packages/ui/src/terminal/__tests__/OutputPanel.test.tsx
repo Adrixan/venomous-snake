@@ -37,9 +37,9 @@ function field(): HTMLInputElement {
 }
 
 function type(value: string): void {
-  const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')?.set;
+  const descriptor = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value');
   act(() => {
-    setter?.call(field(), value);
+    descriptor?.set?.call(field(), value);
     field().dispatchEvent(new Event('input', { bubbles: true }));
   });
 }
