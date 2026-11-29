@@ -11,3 +11,8 @@
 ## 2026-11-15 Open items from the retired list
 - Done: `pyodide/LICENSE.txt`, German manifest and meta description, lazy-loaded inactive language, visible title screen switcher (see handoff). Release handed to Code: lernspiele.aufner.org.
 - Done on Peter's decision: full third-party notices in `pyodide/LICENSE.txt`.
+
+## 2026-11-29 Follow-ups of the TypeScript 7 and Oxlint upgrade (separate changes, merged in `03c9022`)
+- Type-aware Oxlint rules: adding `oxlint-tsgolint` (type-aware mode) reports 54 errors, mostly `no-unsafe-*`. Fix them in a separate change, then turn type-aware linting on in `.oxlintrc.json`, the Nx lint targets and lint-staged.
+- Nx and TypeScript 7: Nx 24.1.0 still declares `typescript ^5.8 || ^6`; the library builds run native `tsc` through `nx:run-commands`, `game:build` uses `skipTypeCheck` plus `dependsOn: type-check`, and `@nx/enforce-module-boundaries` is gone (Peter accepted this workaround 2026-11-29). Watch Nx releases; once one supports TypeScript 7, check whether `@nx/js:tsc`, the `@nx/vite` type check and `enforce-module-boundaries` can return, and drop the transitive `@nx/eslint` (ESLint 10, TypeScript 6.0.3) if Nx no longer pulls it.
+- Test race seen 2026-11-29: one parallel `nx run-many --target=test` failed in `shared-types:test` before any test ran, with `ENOTEMPTY: directory not empty, rmdir node_modules/.vitest-cache` (projects share one cache directory). Two full reruns and three single reruns passed. Likely also the unexplained failure of 2026-11-01. Possible fix: a per-project vitest `cacheDir`.

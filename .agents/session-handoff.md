@@ -135,6 +135,12 @@ The helper scripts formerly in `.scratch/` now live in `tools/review/` (see Hous
 - `pyodide/LICENSE.txt` now ends with `apps/game/licenses/third-party-notices.txt`: a component table, CPython 3.14.2's "Licenses and Acknowledgements for Incorporated Software" (verbatim from `Doc/license.rst`, covers expat 2.7.3, libmpdec, mimalloc, SipHash, dtoa and others), HACL* (MIT, from its CPython source header), libffi (commit f08493d), zlib 1.3.1, bzip2 1.0.6, zstd 1.5.7 (BSD of its dual licence), liblzma (XZ 5.2.2, public domain), SQLite 3.39.0 (public domain), hiwire (MPL 2.0). Components and versions come from Pyodide 314.0.7 `cpython/Makefile` and strings in the shipped wasm; texts fetched at those versions.
 - `CPython-3.14-LICENSE.txt` renamed `CPython-LICENSE.txt`. The build guard is now exact: it fails unless the pyodide package is `LICENSES_VENDORED_FOR` (314.0.7) in `apps/game/vite.config.ts`, because a bump can change CPython and every library. Shown to fail with a wrong constant.
 
+## 2026-11-29 TypeScript 7 and Oxlint merged (Peter's approval in the aspiration session "upgrade-projects-on-an-older-typesc")
+- Took over `origin/chore/ts7-oxlint` at `29f0e49` (one commit on top of `main` `541f711`, no rebase needed). Gates re-run in this checkout: `pnpm install --frozen-lockfile`, `pnpm audit --audit-level=moderate` 0, osv-scanner clean, lint, type-check, build (12/12 each), `nx build game`. Tests: the first parallel run failed in `shared-types:test` on an `ENOTEMPTY` race in `node_modules/.vitest-cache` before any test ran; two full reruns (12/12) and three single reruns passed (to-do item).
+- Merged with `--no-ff` as `03c9022`, pushed. Report: `~/code/upgrade-projects-on-an-older-typesc/docs/report.md`.
+- Release: handed to "Code: lernspiele.aufner.org" (releases run `npm run release` there). Wrapper bump of `web/` to `03c9022`: handed to "Code: venomous-snake-android" (no store upload, no `npm run play -- release`).
+- Follow-ups recorded in `.agents/to-do.md`: type-aware Oxlint rules (54 errors), Nx support for TypeScript 7, the vitest cache race.
+
 ## Open decisions
 - None.
 
