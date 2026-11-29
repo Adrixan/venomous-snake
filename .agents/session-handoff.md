@@ -141,6 +141,13 @@ The helper scripts formerly in `.scratch/` now live in `tools/review/` (see Hous
 - Release: SendMessage to the running "Code: lernspiele.aufner.org" for `3d14784` (releases run `npm run release` there); released as `20261129053043-3529877` (deployed 06:37 CET, built from `5c66816`): 708 files SHA-256 match, 33 routes and 1 redirect HTTP 200, live service worker serves /teens/venomous-snake/ offline without console errors; backup `~/lernspiele-backup-20261129053043-3529877.tar.gz`. Wrapper bump of `web/` to `3d14784` (no store upload, no `npm run play -- release`): brief queued with `rc code venomous-snake-android --brief -`, the first start was refused (900 MB RAM free, minimum 1024); started at 06:08 once RAM freed, and the session received the brief. Check its handoff for the bump commit.
 - Follow-ups recorded in `.agents/to-do.md`: type-aware Oxlint rules (54 errors), Nx support for TypeScript 7, the vitest cache race.
 
+## 2026-11-29 later: follow-ups done (Peter: "do the remaining work")
+- Vitest race fixed (`c0dde09`, merge `861d38c`): Vitest 5's `fsModuleCache` clears its directory on a lockfile hash change; the 12 Nx test processes shared `node_modules/.vitest-cache` and removed it at once (ENOTEMPTY). Now one directory per project via `vitestCachePath()` in `vite.aliases.ts`. With a stale hash planted: 2/3 parallel runs failed before, 0/3 after.
+- Type-aware Oxlint (`34255ba`, merge `c699008`): `oxlint-tsgolint` ^7.0.2009, the 23 Oxlint rules of typescript-eslint `recommended-type-checked` at error, `--type-aware` in every Nx lint target and lint-staged, lint inputs `^default`. Type-aware rules are off for `*.js` (the untyped `sw.js` had 40 of the 53 findings); the 13 TypeScript findings are fixed. Planted violations fail `audio:lint`. Gates: frozen install, audit 0, osv-scanner, lint, type-check, test, build, `nx build game`.
+- Nx: 24.1.0 still declares TypeScript `^5.8 || ^6`; the watch item stays open (to-do).
+- Release of `c699008`: requested from "Code: lernspiele.aufner.org" (SendMessage); release id in its handoff.
+- Wrapper: "Code: venomous-snake-android" holds branch `chore/web-ts7-oxlint` (`d037e64`, pin `3d14784`), all gates green except the emulator smoke (11/12, a lost tap under host load 12 to 15); it reruns when load drops below 6, then merges, or stops after the second failure. Asked it to bump on to `c699008` afterwards; none of the changed web files is one of its patch targets. Outcome goes to its own handoff.
+
 ## Open decisions
 - None.
 
