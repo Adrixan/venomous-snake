@@ -22,3 +22,13 @@ export function workspaceAliases(root: string): Record<string, string> {
     ]),
   );
 }
+
+/**
+ * Per-project directory for Vitest's on-disk module cache. Nx starts one
+ * Vitest process per project; with the shared default, the first runs after a
+ * lockfile change all delete `node_modules/.vitest-cache` at once and fail
+ * with ENOTEMPTY.
+ */
+export function vitestCachePath(root: string, projectDir: string): string {
+  return path.resolve(root, 'node_modules/.vitest-cache', path.relative(root, projectDir));
+}
