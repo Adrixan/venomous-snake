@@ -160,3 +160,9 @@ The helper scripts formerly in `.scratch/` now live in `tools/review/` (see Hous
 
 ## Next steps
 - Only the open decision above and what Peter asks for. BIMM is out of scope (Peter handles it himself).
+
+## 2026-12-06 Security dependency update (weekly scanner run of 2026-12-05)
+- Fixed: `cross-spawn` 7.0.6 -> 7.1.2, `ws` 8.22.0 -> 8.23.1 (`pnpm update -r`), `minimatch` 11.0.3 -> 11.0.10 (override minimum raised to `^11.0.10`), `terser` 5.46.0 removed: it was only vite's auto-installed optional peer, unused by the build; the new override `terser: ^5.51.4` stops the auto-install and keeps any future resolution on a fixed release.
+- Gates: frozen install, `pnpm audit --audit-level=moderate` 0, osv-scanner clean, lint, type-check, test, build 12/12. Commit `cdb87ec`, merge `4642ef9`, pushed.
+- No release: dev tooling only, the game bundle is unchanged. Report: `~/sync/ai/security-scan/2026-12-05/venomous-snake.md`.
+- Open: nothing new. Overrides now: undici, qs, follow-redirects, minimatch, terser; drop `minimatch` and `terser` once Nx stops pulling `@nx/eslint` and vite no longer needs the peer guard.
