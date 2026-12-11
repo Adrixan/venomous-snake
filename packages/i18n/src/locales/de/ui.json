@@ -70,10 +70,10 @@
     "free_hint": "Strg+Eingabe zum Ausführen • Esc zum Schließen",
     "challenge_hint": "Ausführen ▶ zum Testen • Einreichen ✓ zum Bewerten • Esc zum Schließen",
     "challenge_code": "KAP{{chapter}}.{{order}}",
-    "objectives": "🎯 MISSIONSZIELE ({{passed}}/{{total}})",
+    "objectives": "MISSIONSZIELE ({{passed}}/{{total}})",
     "hack_successful": "✓ HACK ERFOLGREICH",
     "tests_failed": "✗ Tests fehlgeschlagen: Prüfe die Missionsziele und versuch es noch einmal",
-    "cipher_hint_title": "💡 CIPHER-HINWEIS",
+    "cipher_hint_title": "CIPHER-HINWEIS",
     "all_passed": "✓ Alle Tests bestanden ({{total}})!",
     "some_failed": "✗ Fehlgeschlagene Tests: {{failed}}",
     "output": {
@@ -221,7 +221,7 @@
     "no_results": "Noch keine Testergebnisse. Reiche deine Lösung ein, um die Tests zu starten.",
     "submit": "▶ EINREICHEN",
     "hint_warning": "Hinweise verringern deine EP-Belohnung",
-    "get_hint": "💡 HINWEIS (S{{tier}})",
+    "get_hint": "HINWEIS (S{{tier}})",
     "difficulty": {
       "beginner": "Einsteiger",
       "easy": "Leicht",

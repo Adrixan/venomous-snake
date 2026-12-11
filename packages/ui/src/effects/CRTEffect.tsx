@@ -117,10 +117,17 @@ const CRT_STYLES = `
   100% { background-position: 0 0; }
 }
 
-/* Respect reduced-motion — disable noise animation */
+/* Respect reduced-motion — disable noise animation and stop endless loops
+   (cursor blinks, portrait glow, scan lines) set inline in other components */
 @media (prefers-reduced-motion: reduce) {
   .crt-noise {
     animation: none;
+  }
+  .crt-root *,
+  .crt-root-plain * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }
 `;

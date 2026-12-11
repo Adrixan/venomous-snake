@@ -13,7 +13,6 @@ export interface StatusBarProps {
 
 interface ToolbarButton {
   id: string;
-  icon: string;
   labelKey: string;
   shortcut: string;
   action: () => void;
@@ -31,42 +30,36 @@ function StatusBarInner({ onOpenPanel, onSave, enabled }: StatusBarProps): React
   const buttons: ToolbarButton[] = [
     {
       id: 'quests',
-      icon: '📋',
       labelKey: 'storyTerminal.quests',
       shortcut: 'Q',
       action: handleQuests,
     },
     {
       id: 'map',
-      icon: '🗺',
       labelKey: 'storyTerminal.map',
       shortcut: 'M',
       action: handleMap,
     },
     {
       id: 'inventory',
-      icon: '🎒',
       labelKey: 'storyTerminal.inventory',
       shortcut: 'I',
       action: handleInventory,
     },
     {
       id: 'skills',
-      icon: '✦',
       labelKey: 'storyTerminal.skills',
       shortcut: 'K',
       action: handleSkills,
     },
     {
       id: 'settings',
-      icon: '⚙',
       labelKey: 'storyTerminal.settings',
       shortcut: 'S',
       action: handleSettings,
     },
     {
       id: 'save',
-      icon: '💾',
       labelKey: 'storyTerminal.save',
       shortcut: 'F5',
       action: onSave,
@@ -99,7 +92,6 @@ function StatusBarInner({ onOpenPanel, onSave, enabled }: StatusBarProps): React
           onClick={btn.action}
           aria-label={t(btn.labelKey)}
         >
-          <span aria-hidden="true">{btn.icon}</span>
           {t(btn.labelKey)}
           <span className="story-status-shortcut" aria-hidden="true">
             [{btn.shortcut}]

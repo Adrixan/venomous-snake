@@ -11,11 +11,11 @@ export interface ActionPanelProps {
 
 const ACTION_ICONS: Record<GameAction['type'], string> = {
   move: '→',
-  talk: '💬',
-  hack: '💻',
-  look: '👁',
-  examine: '🔍',
-  help: '❓',
+  talk: '▸',
+  hack: '▸',
+  look: '▸',
+  examine: '▸',
+  help: '▸',
 };
 
 function ActionPanelInner({
