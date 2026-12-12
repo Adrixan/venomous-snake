@@ -1,5 +1,11 @@
 # Session handoff
 
+## 2026-12-12 Favicon (branch `feat/favicon-snake`, merged into `main`)
+- Peter (2026-12-12): "Draw a game icon". New `apps/game/public/favicon.svg` (32x32 viewBox, 563 bytes, hand-written): #121212 rounded square (rx 7, as the portal favicon) with an S-shaped snake in Digital Fern #4ADE80: 3.5-unit stroke body, tapered tail bottom left, flared head top right with a cut-out eye and a forked tongue. No text, gradients or filters. `index.html` links it with `<link rel="icon" type="image/svg+xml" href="/favicon.svg">`; Vite rewrites it to `./favicon.svg` (base `./`), like the manifest link. Ends the `favicon.ico` 404 earlier browser checks logged.
+- Left as is: the PWA manifest icon `icons/icon.svg` (512, "VS" monospace text, game colours #0a0a0f/#00ff9d). Replacing it with the snake would need a maskable safe zone; separate decision for Peter.
+- Android wrapper: the kit strips `manifest.json` and `sw.js` and has no favicon handling; the link is harmless under its CSP (`img-src 'self'`). Its next pin move picks this up; nothing changed there.
+- Gates: lint, type-check, test, build, `pnpm audit --audit-level=low` clean. Browser (Playwright, `/usr/bin/chromium`, `python3 -m http.server` on 127.0.0.1:4300 over `dist`): `GET /favicon.svg` 200 `image/svg+xml`, decodes and renders at 16 and 32 px, no console errors. Screenshots in `~/code/ui-smells-alle-bestehenden-uis-gege/.scratch/design/venomous-snake/favicon/`.
+
 ## 2026-12-12 UI design round (audit items #8 to #10, branch `fix/design-2026-12-12`, merged into `main`)
 - #8 Reduced Motion: `packages/ui/src/accessibility/ReducedMotion.tsx` now combines the OS preference with the stored in-game setting (`vs-settings.reducedMotion`) through `useSyncExternalStore`; `setReducedMotionSetting()` (called by the Settings checkbox) sets `data-reduced-motion` on `<html>` and injects one global style that cuts animations and transitions to 0.01 ms and one iteration. Unit tests in `packages/ui/src/accessibility/__tests__/ReducedMotion.test.tsx`.
 - #9 Settings panel: overlay gets 16 px padding and the card `max-height: 100%` with scrolling, so it fits 1280x800 and 390x844.
