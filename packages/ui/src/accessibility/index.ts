@@ -1,4 +1,8 @@
-export { useReducedMotion } from './ReducedMotion';
+export {
+  useReducedMotion,
+  setReducedMotionSetting,
+  readStoredReducedMotion,
+} from './ReducedMotion';
 export { SkipLink } from './SkipLink';
 export type { SkipLinkProps } from './SkipLink';
 export { FocusTrap } from './FocusTrap';
