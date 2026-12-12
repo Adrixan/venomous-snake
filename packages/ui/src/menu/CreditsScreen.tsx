@@ -168,7 +168,7 @@ export function CreditsScreen({
               textAlign: 'center',
             }}
           >
-            ⚡ {t('credits.newGamePlus')}
+            {t('credits.newGamePlus')}
           </button>
           <button
             onClick={onReturnToMenu}

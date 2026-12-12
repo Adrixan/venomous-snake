@@ -70,10 +70,10 @@
     "free_hint": "Ctrl+Enter to run • Esc to close",
     "challenge_hint": "Run ▶ to test • Submit ✓ to evaluate • Esc to close",
     "challenge_code": "CH{{chapter}}.{{order}}",
-    "objectives": "🎯 MISSION OBJECTIVES ({{passed}}/{{total}})",
+    "objectives": "MISSION OBJECTIVES ({{passed}}/{{total}})",
     "hack_successful": "✓ HACK SUCCESSFUL",
     "tests_failed": "✗ Tests failed — check objectives and try again",
-    "cipher_hint_title": "💡 CIPHER HINT",
+    "cipher_hint_title": "CIPHER HINT",
     "all_passed": "✓ All {{total}} test(s) passed!",
     "some_failed": "✗ {{failed}} test(s) failed",
     "output": {
@@ -221,7 +221,7 @@
     "no_results": "No test results yet. Submit your solution to run tests.",
     "submit": "▶ SUBMIT",
     "hint_warning": "Using hints reduces XP reward",
-    "get_hint": "💡 HINT (T{{tier}})",
+    "get_hint": "HINT (T{{tier}})",
     "difficulty": {
       "beginner": "beginner",
       "easy": "easy",

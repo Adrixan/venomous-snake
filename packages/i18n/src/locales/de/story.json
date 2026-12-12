@@ -144,7 +144,7 @@
     "scrollTitle": "Venomous Snake",
     "scrollSubtitle": "Ein interaktives Python-Lern-Abenteuer",
     "thankYou": "Danke fürs Spielen!",
-    "builtWith": "Gebaut mit ♥ und Python"
+    "builtWith": "Gebaut mit Python"
   },
   "rooms": {
     "lobby_entrance": {

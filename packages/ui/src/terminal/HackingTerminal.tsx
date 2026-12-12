@@ -532,7 +532,7 @@ function ChallengeModeTerminal({
         onClick={requestHint}
         disabled={isRunning || result?.passed === true}
       >
-        💡 {t('ui:terminal.hint')}
+        {t('ui:terminal.hint')}
       </button>
       {hints.length > 0 && (
         <div className="terminal-hints-panel">
