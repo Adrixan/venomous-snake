@@ -1,5 +1,12 @@
 # Session handoff
 
+## 2026-12-12 UI design round (audit items #8 to #10, branch `fix/design-2026-12-12`, merged into `main`)
+- #8 Reduced Motion: `packages/ui/src/accessibility/ReducedMotion.tsx` now combines the OS preference with the stored in-game setting (`vs-settings.reducedMotion`) through `useSyncExternalStore`; `setReducedMotionSetting()` (called by the Settings checkbox) sets `data-reduced-motion` on `<html>` and injects one global style that cuts animations and transitions to 0.01 ms and one iteration. Unit tests in `packages/ui/src/accessibility/__tests__/ReducedMotion.test.tsx`.
+- #9 Settings panel: overlay gets 16 px padding and the card `max-height: 100%` with scrolling, so it fits 1280x800 and 390x844.
+- #10 XP counter and room progress cut at the right edge: cause was the default 8 px body margin pushing the 100vw/100vh CRT frame off screen; `CRTEffect` styles set `html, body { margin: 0 }`.
+- No strings changed; the files the Android wrapper patches (main.tsx, MainMenu.tsx, ui.json support strings, HackingTerminal.tsx) are untouched. The wrapper pin still needs moving in its own session.
+- Gates: lint, type-check, tests (skip cache), build, pnpm audit clean. Browser check at 1280x800 and 390x844 (no clipping, settings scroll, reduced motion leaves 0 infinite animations, persists after reload, no console errors).
+
 ## 2026-11-29 TypeScript 7 and Oxlint (branch `chore/ts7-oxlint`, not merged, not pushed: needs Peter's approval)
 - TypeScript ^6.0.3 -> ^7.0.2 in all 13 manifests. typescript@7 ships only the native `tsc` and `unstable/*` APIs, no classic `ts.*` JS API. Nx 23.3 (and Nx 24.1, latest) still declares `typescript ^5.8 || ^6`; Nx core works on 7 (project graph identical, 33 edges), but `@nx/js:tsc` and the type check inside `@nx/vite:build` call `ts.sys.readFile` and crash.
 - Library `build` targets: `@nx/js:tsc` -> `nx:run-commands` `tsc -p <tsconfig>`, outputs `{workspaceRoot}/dist/...`. Nothing consumes `dist/packages` or `dist/tools` (the game resolves packages to `src` via `vite.aliases.ts`), so these builds are emit checks. `python-runtime` and `challenge-validator` `tsconfig.lib.json` now use `rootDir: "../.."` like the other libraries: plain `tsc` compiles dependency sources, which `@nx/js:tsc` had remapped to their `dist` typings.

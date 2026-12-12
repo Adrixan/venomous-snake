@@ -4,6 +4,7 @@ import { i18n } from '@venomous-snake/i18n';
 import type { GameSettings } from '@venomous-snake/shared-types';
 import { AudioSettingsPanel } from '../panels/AudioSettingsPanel';
 import type { AudioSettingsPanelProps } from '../panels/AudioSettingsPanel';
+import { setReducedMotionSetting } from '../accessibility/ReducedMotion';
 
 export interface SettingsPanelProps {
   onBack: () => void;
@@ -108,15 +109,21 @@ export function SettingsPanel({
     justifyContent: 'center',
     fontFamily: FONT_FAMILY,
     zIndex: 100,
+    padding: '16px',
+    boxSizing: 'border-box',
   };
 
+  // Taller than short screens (1280x800 and phones): the card keeps to the viewport and scrolls.
   const cardStyle: React.CSSProperties = {
     background: '#0d1117',
     border: '1px solid #00ff9d44',
     borderRadius: '4px',
     padding: '32px',
     width: '420px',
-    maxWidth: '90vw',
+    maxWidth: '100%',
+    maxHeight: '100%',
+    overflowY: 'auto',
+    boxSizing: 'border-box',
   };
 
   const rowStyle: React.CSSProperties = {
@@ -275,7 +282,11 @@ export function SettingsPanel({
             <input
               type="checkbox"
               checked={settings.reducedMotion}
-              onChange={() => update({ reducedMotion: !settings.reducedMotion })}
+              onChange={() => {
+                const next = !settings.reducedMotion;
+                update({ reducedMotion: next });
+                setReducedMotionSetting(next);
+              }}
               style={{ width: '20px', height: '20px', accentColor: '#00ff9d', cursor: 'pointer' }}
             />
           </div>

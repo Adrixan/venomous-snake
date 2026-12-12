@@ -46,6 +46,13 @@ export function CRTEffect({
 // ---------------------------------------------------------------------------
 
 const CRT_STYLES = `
+/* The game frame is 100vw x 100vh; the browser's default 8px body margin pushed
+   its right and bottom edge (XP counter, room progress, toolbar) off screen. */
+html,
+body {
+  margin: 0;
+}
+
 .crt-root {
   position: relative;
   width: 100%;
