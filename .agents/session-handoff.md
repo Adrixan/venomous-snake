@@ -166,3 +166,8 @@ The helper scripts formerly in `.scratch/` now live in `tools/review/` (see Hous
 - Gates: frozen install, `pnpm audit --audit-level=moderate` 0, osv-scanner clean, lint, type-check, test, build 12/12. Commit `cdb87ec`, merge `4642ef9`, pushed.
 - No release: dev tooling only, the game bundle is unchanged. Report: `~/sync/ai/security-scan/2026-12-05/venomous-snake.md`.
 - Open: nothing new. Overrides now: undici, qs, follow-redirects, minimatch, terser; drop `minimatch` and `terser` once Nx stops pulling `@nx/eslint` and vite no longer needs the peer guard.
+
+## 2026-12-12: ui-smells fixes merged and released (release agent R4, Peter: "Proceed with release of all ui changes for all projects")
+- Merged `fix/ui-smells-2026-12-11` (19e89f1) into `main` as `1d16c5b`; frozen install, lint, type-check, tests (skip cache), build; CI and CodeQL green; pushed; fix branch deleted. Audit report: `~/code/ui-smells-alle-bestehenden-uis-gege/reports/venomous-snake.md`.
+- Released with `npm run release` in `~/code/lernspiele.aufner.org`: release `20261212042307-2610624`, 708 files match SHA-256, 33 game URLs and 1 redirect return HTTP 200, backup `~/lernspiele-backup-20261212042307-2610624.tar.gz`.
+- Open items (unused Reduced Motion setting, clipping layouts, skill-tree emoji): see the audit report.
