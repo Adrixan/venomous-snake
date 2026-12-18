@@ -38,7 +38,7 @@
 .tutor-header-title p {
   margin: 4px 0 0;
   font-size: 12px;
-  color: #5a6577;
+  color: #7b879b;
   letter-spacing: 2px;
 }
 
@@ -157,7 +157,7 @@
 
 .tutor-chapter-progress {
   font-size: 10px;
-  color: #5a6577;
+  color: #7b879b;
 }
 
 .tutor-chapter-check {
@@ -254,7 +254,7 @@
 
 .tutor-challenge-meta {
   font-size: 11px;
-  color: #5a6577;
+  color: #7b879b;
   text-transform: uppercase;
   letter-spacing: 0.5px;
 }

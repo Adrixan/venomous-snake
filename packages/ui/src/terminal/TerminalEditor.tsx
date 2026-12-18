@@ -153,6 +153,8 @@ function TerminalEditorInner(
         autocapitalize: 'off',
         autocorrect: 'off',
         spellcheck: 'false',
+        tabindex: '0',
+        'aria-label': t('terminal.editor.aria'),
       }),
     ];
 
@@ -190,11 +192,7 @@ function TerminalEditorInner(
 
   return (
     <div className={`terminal-editor-wrapper${isAndroid ? ' android-custom-kb' : ''}`}>
-      <div
-        ref={containerRef}
-        className="terminal-editor-cm"
-        aria-label={t('terminal.editor.aria')}
-      />
+      <div ref={containerRef} className="terminal-editor-cm" />
       <div data-tutorial="run-submit-buttons" className="terminal-editor-toolbar">
         <button
           className="terminal-btn terminal-btn-run"
@@ -214,7 +212,9 @@ function TerminalEditorInner(
             {t('terminal.editor.submit')}
           </button>
         )}
-        <span style={{ fontSize: '11px', color: '#3d4752' }}>{t('terminal.run_shortcut')}</span>
+        <span style={{ fontSize: '11px', color: 'var(--term-muted)' }}>
+          {t('terminal.run_shortcut')}
+        </span>
       </div>
     </div>
   );
