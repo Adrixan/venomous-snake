@@ -1,5 +1,9 @@
 # Session handoff
 
+## 2026-12-18 decision sweep: TS 7/Oxlint follow-up (Peter via Orchestrator: "Rebase and merge" chore/ts7-oxlint)
+- chore/ts7-oxlint was already merged on 2026-11-29 (03c9022); nothing to rebase. Refresh: oxlint ^1.98.0 (lockfile also took vite 8.4.4). TypeScript 7.1.2 and oxlint-tsgolint 7.1.2000 were inside the 24 h cooldown (released 2026-12-17 21:07 and 23:25 UTC): next dependency pass moves to them.
+- Gates: pnpm audit 0, lint, type-check, build 12/12 (13 tasks), tests 12/12 without cache, nx build game. Merged a8e3ccf. Android wrapper pin moved to a8e3ccf (venomous-snake-android 85197c9). No lernspiele site release for this build-tool-only change; the next release picks it up.
+
 ## 2026-12-18 unslop polish (branch `work/unslop`, not merged, not pushed)
 - Trajectory: audit fixes only (title and tutor glow removed, weights 700 to 600, `transition: all` narrowed in `tutor.css`, `terminal.css`, main menu and locale switcher, Submit and EN/DE padding on the 4px grid); then axe fixes (muted greys lifted to 4.5:1, code editor named and focusable with a green focus ring, scrollable description and output log focusable; keyboard users leave the editor with Ctrl+M, then Tab, while Esc closes the terminal) and a `chore(deps)` commit (vite ^8.4.4, semver overrides; `pnpm audit --audit-level=low` clean). Lint, type-check, test, build green, wrapper patches 13/13; `pnpm format` still flags 4 files as on `main`. Open: no on-screen hint for Ctrl+M; the "click or wait to continue" line in the success overlay is still #3d4752.
 
