@@ -107,9 +107,8 @@ export function MainMenu({
 
   const titleStyle: React.CSSProperties = {
     fontSize: '48px',
-    fontWeight: 'bold',
+    fontWeight: 600,
     color: '#00ff9d',
-    textShadow: '0 0 20px #00ff9d, 0 0 40px #00ff9d44',
     margin: 0,
     letterSpacing: '6px',
     fontFamily: FONT_FAMILY,
@@ -191,7 +190,7 @@ export function MainMenu({
               fontSize: '16px',
               cursor: 'pointer',
               textAlign: 'left',
-              transition: 'all 0.15s ease',
+              transition: 'color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease',
             };
 
             return (

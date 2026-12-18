@@ -30,15 +30,15 @@
 .tutor-header-title h1 {
   margin: 0;
   font-size: 20px;
+  font-weight: 600;
   color: #00ff9d;
   letter-spacing: 4px;
-  text-shadow: 0 0 12px rgba(0, 255, 157, 0.3);
 }
 
 .tutor-header-title p {
   margin: 4px 0 0;
   font-size: 12px;
-  color: #5a6577;
+  color: #7b879b;
   letter-spacing: 2px;
 }
 
@@ -106,7 +106,10 @@
   font-size: 12px;
   cursor: pointer;
   text-align: left;
-  transition: all 0.15s ease;
+  transition:
+    color 0.15s ease,
+    border-color 0.15s ease,
+    background-color 0.15s ease;
   border-radius: 4px;
 }
 
@@ -127,7 +130,7 @@
 }
 
 .tutor-chapter-num {
-  font-weight: 700;
+  font-weight: 600;
   font-size: 14px;
   min-width: 28px;
   text-align: center;
@@ -154,7 +157,7 @@
 
 .tutor-chapter-progress {
   font-size: 10px;
-  color: #5a6577;
+  color: #7b879b;
 }
 
 .tutor-chapter-check {
@@ -207,7 +210,10 @@
   font-size: 13px;
   cursor: pointer;
   text-align: left;
-  transition: all 0.15s ease;
+  transition:
+    color 0.15s ease,
+    border-color 0.15s ease,
+    background-color 0.15s ease;
   border-radius: 4px;
 }
 
@@ -248,7 +254,7 @@
 
 .tutor-challenge-meta {
   font-size: 11px;
-  color: #5a6577;
+  color: #7b879b;
   text-transform: uppercase;
   letter-spacing: 0.5px;
 }
@@ -304,7 +310,10 @@
   font-family: 'JetBrains Mono', 'Fira Code', monospace;
   font-size: 12px;
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition:
+    color 0.15s ease,
+    border-color 0.15s ease,
+    background-color 0.15s ease;
   border-radius: 2px;
 }
 

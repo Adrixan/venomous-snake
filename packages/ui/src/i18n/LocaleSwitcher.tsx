@@ -47,11 +47,11 @@ export function LocaleSwitcher({ className }: LocaleSwitcherProps): React.JSX.El
             color: current === lang ? '#00ff88' : '#a3a3a3',
             fontFamily: FONT_FAMILY,
             fontSize: 12,
-            fontWeight: current === lang ? 'bold' : 'normal',
-            padding: '6px 12px',
+            fontWeight: current === lang ? 600 : 400,
+            padding: '8px 12px',
             cursor: 'pointer',
             letterSpacing: '0.05em',
-            transition: 'all 0.15s ease',
+            transition: 'color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease',
           }}
         >
           {LABELS[lang]}

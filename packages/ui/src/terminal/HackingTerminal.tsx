@@ -450,7 +450,12 @@ function ChallengeModeTerminal({
 
       {/* Challenge description & instructions */}
       {challenge !== null && (
-        <div className="terminal-challenge-desc">
+        <div
+          className="terminal-challenge-desc"
+          role="region"
+          aria-label={t(nsKey(challenge.titleKey))}
+          tabIndex={0}
+        >
           <div className="terminal-challenge-desc-title">
             {`${t('ui:terminal.challenge_code', {
               chapter: String(challenge.chapter).padStart(2, '0'),

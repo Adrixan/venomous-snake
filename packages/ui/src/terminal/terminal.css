@@ -11,6 +11,7 @@
   --term-purple: #c792ea;
   --term-border: #1a2a3a;
   --term-gutter: #3d4752;
+  --term-muted: #6c7e91;
   --term-font: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', monospace;
 }
 
@@ -47,7 +48,7 @@
 .terminal-title {
   color: var(--term-green);
   font-size: 14px;
-  font-weight: bold;
+  font-weight: 600;
   letter-spacing: 0.1em;
 }
 
@@ -128,7 +129,7 @@
 }
 
 .terminal-output-label {
-  color: var(--term-gutter);
+  color: var(--term-muted);
   font-size: 11px;
   text-transform: uppercase;
   letter-spacing: 0.1em;
@@ -143,7 +144,7 @@
 }
 
 .terminal-output-empty {
-  color: var(--term-gutter);
+  color: var(--term-muted);
   font-style: italic;
 }
 
@@ -221,7 +222,7 @@
   border-top: 1px solid var(--term-border);
   flex-shrink: 0;
   font-size: 11px;
-  color: var(--term-gutter);
+  color: var(--term-muted);
 }
 
 .terminal-status-indicator {
@@ -236,12 +237,15 @@
 .terminal-btn {
   background: transparent;
   border: 1px solid var(--term-border);
-  color: var(--term-gutter);
+  color: var(--term-muted);
   cursor: pointer;
   font-family: var(--term-font);
   font-size: 12px;
   padding: 4px 12px;
-  transition: all 0.15s ease;
+  transition:
+    color 0.15s ease,
+    border-color 0.15s ease,
+    background-color 0.15s ease;
 }
 
 .terminal-btn:hover {
@@ -361,9 +365,9 @@
   background: rgba(0, 180, 216, 0.12);
   border-color: var(--term-cyan);
   color: var(--term-cyan);
-  font-weight: 700;
+  font-weight: 600;
   font-size: 13px;
-  padding: 6px 16px;
+  padding: 8px 16px;
   text-transform: uppercase;
   letter-spacing: 0.05em;
 }
@@ -393,12 +397,18 @@
   overflow-y: auto;
 }
 
+.terminal-challenge-desc:focus-visible,
+.terminal-output-log:focus-visible {
+  outline: 2px solid var(--term-cyan);
+  outline-offset: -2px;
+}
+
 .terminal-challenge-desc-title {
   font-size: 13px;
   color: var(--term-cyan);
   letter-spacing: 0.06em;
   margin-bottom: 4px;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .terminal-challenge-desc-meta {
@@ -432,7 +442,7 @@
   color: var(--term-green);
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  font-weight: 700;
+  font-weight: 600;
   margin-bottom: 6px;
 }
 
@@ -479,7 +489,7 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.05em;
 }
 
@@ -488,7 +498,7 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.05em;
 }
 
@@ -506,7 +516,7 @@
   letter-spacing: 0.08em;
   text-transform: uppercase;
   margin-bottom: 6px;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .terminal-hint-item {

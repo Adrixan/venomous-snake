@@ -10,7 +10,7 @@ export const terminalColors = {
   amber: '#ffb454',
   red: '#ff3333',
   purple: '#c792ea',
-  comment: '#5c6773',
+  comment: '#707e8d',
   selection: '#1a3a5c',
   cursor: '#00ff9d',
   lineHighlight: '#0d1117',
@@ -27,6 +27,18 @@ export const terminalTheme = EditorView.theme(
       fontFamily: '"JetBrains Mono", "Fira Code", "Cascadia Code", monospace',
       fontSize: '14px',
       height: '100%',
+    },
+    // Focus ring as an overlay: an inset outline would be hidden behind the gutter.
+    '&.cm-focused': {
+      outline: 'none',
+    },
+    '&.cm-focused::after': {
+      content: '""',
+      position: 'absolute',
+      inset: '0',
+      border: `2px solid ${terminalColors.green}`,
+      pointerEvents: 'none',
+      zIndex: '300',
     },
     '.cm-content': {
       caretColor: terminalColors.cursor,

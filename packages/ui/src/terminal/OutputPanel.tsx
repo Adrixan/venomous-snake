@@ -76,6 +76,7 @@ function OutputPanelInner({
         aria-live="polite"
         aria-label={t('terminal.output.log_aria')}
         className="terminal-output-log"
+        tabIndex={0}
       >
         {outputs.length === 0 ? (
           <span className="terminal-output-empty">{t('terminal.output.empty')}</span>
