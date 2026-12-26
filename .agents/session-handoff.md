@@ -1,5 +1,10 @@
 # Session handoff
 
+## 2026-12-27 security update parse5 (weekly scan 2026-12-26, merge `0e1e841`)
+- parse5 8.0.1 -> 8.1.1 (GHSA-wp8c-jm64-5g84), transitive through jsdom (tests only); in-range refresh of other build tooling. pnpm audit 0, osv-scanner clean, lint, type-check, test and build 12/12 without cache. No release: nothing reaches the game bundle.
+- Cooldown gap closed: pnpm 10.30.3 (pinned in `packageManager`) ignores `~/.config/pnpm/config.yaml`, so the first `pnpm update` took fast-deep-equal 3.1.5 (13 h old) and minimatch 11.0.27 (21 h). Never committed; `minimumReleaseAge: 1440` now sits in `pnpm-workspace.yaml` (same lockfile as with the setting passed by environment). Keep it until the project moves to a pnpm that reads the global file.
+- Still open from before: TypeScript 7.1 and oxlint-tsgolint 7.1.2000 (next regular dependency pass), jsdom 31 and Nx 24 (majors, Peter's approval).
+
 ## 2026-12-18 decision sweep: TS 7/Oxlint follow-up (Peter via Orchestrator: "Rebase and merge" chore/ts7-oxlint)
 - chore/ts7-oxlint was already merged on 2026-11-29 (03c9022); nothing to rebase. Refresh: oxlint ^1.98.0 (lockfile also took vite 8.4.4). TypeScript 7.1.2 and oxlint-tsgolint 7.1.2000 were inside the 24 h cooldown (released 2026-12-17 21:07 and 23:25 UTC): next dependency pass moves to them.
 - Gates: pnpm audit 0, lint, type-check, build 12/12 (13 tasks), tests 12/12 without cache, nx build game. Merged a8e3ccf. Android wrapper pin moved to a8e3ccf (venomous-snake-android 85197c9). No lernspiele site release for this build-tool-only change; the next release picks it up.
