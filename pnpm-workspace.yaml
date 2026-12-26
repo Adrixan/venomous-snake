@@ -1,4 +1,7 @@
 packages:
-  - "apps/*"
-  - "packages/*"
-  - "tools/*"
+  - 'apps/*'
+  - 'packages/*'
+  - 'tools/*'
+
+# Supply-chain cooldown (minutes). Set here because pnpm 10 ignores ~/.config/pnpm/config.yaml.
+minimumReleaseAge: 1440
